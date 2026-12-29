@@ -1,0 +1,54 @@
+/* ===== Colours and base ===== */
+:root {
+  --ink: #24302f;
+  --brand: #2f5d62;
+  --brand-dark: #21464a;
+  --paper: #ffffff;
+  --soft: #eef2ef;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: Arial, Helvetica, sans-serif; line-height: 1.6; color: var(--ink); background-color: var(--paper); }
+img { display: block; width: 100%; }
+
+/* ===== Header (mobile first: stacked) ===== */
+.site-header { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 16px 20px; border-bottom: 1px solid #d6ddd9; }
+.logo { font-size: 24px; font-weight: bold; color: var(--brand); text-decoration: none; }
+.nav-list { display: flex; gap: 20px; list-style: none; }
+.nav-list a { color: var(--ink); text-decoration: none; }
+.nav-list a:hover, .nav-list a:focus { color: var(--brand); text-decoration: underline; }
+
+/* ===== Hero ===== */
+.hero { padding: 56px 20px; text-align: center; background-color: var(--soft); }
+.hero h1 { font-size: 34px; line-height: 1.2; }
+.hero p { margin: 12px 0 24px; }
+
+/* ===== Buttons ===== */
+.btn { display: inline-block; padding: 10px 20px; border-radius: 6px; background-color: var(--brand); color: #ffffff; text-decoration: none; }
+.btn:hover, .btn:focus { background-color: var(--brand-dark); }
+
+/* ===== Products ===== */
+.products { max-width: 1200px; margin: 0 auto; padding: 48px 20px; }
+.products h2 { margin-bottom: 24px; font-size: 28px; }
+.grid { display: grid; grid-template-columns: 1fr; gap: 24px; }
+.card { display: flex; flex-direction: column; overflow: hidden; border: 1px solid #d6ddd9; border-radius: 10px; }
+.card-body { display: flex; flex: 1; flex-direction: column; align-items: flex-start; gap: 8px; padding: 16px; }
+.card .btn { margin-top: auto; }
+
+/* ===== Footer ===== */
+.site-footer { padding: 32px 20px; text-align: center; color: #ffffff; background-color: var(--ink); }
+.site-footer a { color: #ffffff; }
+
+/* ===== Tablet: two columns ===== */
+@media (min-width: 600px) {
+  .site-header { flex-direction: row; justify-content: space-between; }
+  .grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ===== Desktop: four columns ===== */
+@media (min-width: 1000px) {
+  .site-header { padding: 16px 40px; }
+  .hero { padding: 96px 20px; }
+  .hero h1 { font-size: 52px; }
+  .grid { grid-template-columns: repeat(4, 1fr); }
+}
